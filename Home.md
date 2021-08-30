@@ -66,21 +66,19 @@ Returns the full team information. Note that the urn is not the fully qualified 
   "membershipCount": 2,
   "memberships": [
     {
-      "id": 13,
-      "role": "OWNER",
-      "created": 1630333540,
-      "person": null,
-      "urnPerson": "urn:collab:person:example.com:owner",
-      "urnTeam": "demo:openconext:org:riders",
-      "expiryDate": null,
-      "origin": null,
-      "approvedBy": null
-    },
-    {
       "id": 1,
       "role": "ADMIN",
       "created": 1630333540,
-      "person": null,
+      "person": {
+        "id": 1,
+        "urn": "urn:collab:person:surfnet.nl:jdoe",
+        "name": "John Doe",
+        "email": "john.doe@example.org",
+        "created": 1630333540,
+        "lastLoginDate": 1630333540,
+        "guest": false,
+        "superAdmin": false
+      },
       "urnPerson": "urn:collab:person:surfnet.nl:jdoe",
       "urnTeam": "demo:openconext:org:riders",
       "expiryDate": null,
@@ -91,8 +89,37 @@ Returns the full team information. Note that the urn is not the fully qualified 
       "id": 10,
       "role": "MEMBER",
       "created": 1630333540,
-      "person": null,
+      "person": {
+        "id": 5,
+        "urn": "urn:collab:person:surfnet.nl:rdoe",
+        "name": "Ronald Doe",
+        "email": "ronald.doe@example.org",
+        "created": 1630333540,
+        "lastLoginDate": 1630333540,
+        "guest": false,
+        "superAdmin": false
+      },
       "urnPerson": "urn:collab:person:surfnet.nl:rdoe",
+      "urnTeam": "demo:openconext:org:riders",
+      "expiryDate": null,
+      "origin": null,
+      "approvedBy": null
+    },
+    {
+      "id": 13,
+      "role": "OWNER",
+      "created": 1630333540,
+      "person": {
+        "id": 8,
+        "urn": "urn:collab:person:example.com:owner",
+        "name": "Owner User",
+        "email": "owner@domain.net",
+        "created": 1630333540,
+        "lastLoginDate": 1526542332,
+        "guest": false,
+        "superAdmin": false
+      },
+      "urnPerson": "urn:collab:person:example.com:owner",
       "urnTeam": "demo:openconext:org:riders",
       "expiryDate": null,
       "origin": null,

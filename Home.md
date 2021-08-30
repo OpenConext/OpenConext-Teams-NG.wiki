@@ -47,7 +47,7 @@ The content of team.json can be found [here](https://github.com/OpenConext/OpenC
 }
 ```
 
-### find by urn
+### Find team by urn
 ```
 curl -u spdashboard:secret 'http://localhost:8080/api/spdashboard/teams/demo:openconext:org:riders'
 ```

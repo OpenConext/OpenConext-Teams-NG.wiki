@@ -1,13 +1,13 @@
 ## SP Dashboard API
 
-The API for SP Dashboard is protected with basic authentication. See the ansible secrets for the username / password.
+The API for SP Dashboard is protected with basic authentication. See the ansible project for the username / password.
 
 ### Create team
 
 ```
 curl -u spdashboard:secret -H 'Content-Type: application/json' -d '@team.json'  -X POST 'http://localhost:8080/api/spdashboard/teams'
 ```
-The content of team.json can be found [here](https://github.com/OpenConext/OpenConext-Teams-NG/blob/master/teams-server/src/test/resources/json/team.json). The output is the newly created team including the invite and generated ID.
+The content of team.json can be found [here](https://github.com/OpenConext/OpenConext-Teams-NG/blob/master/teams-server/src/test/resources/json/team.json). The output is the newly created team including the invites and generated ID.
 ```
 {
   "id": 337,
@@ -49,7 +49,7 @@ The content of team.json can be found [here](https://github.com/OpenConext/OpenC
 
 ### Find team by urn
 ```
-curl -u spdashboard:secret 'http://localhost:8080/api/spdashboard/teams/demo:openconext:org:riders'
+curl -u spdashboard:secret 'http://localhost:8080/api/spdashboard/teams/nl:surfnet:diensten:test-team'
 ```
 Returns the full team information. Note that the urn is not the fully qualified urn name, but the internal short version of teams.
 ```
@@ -151,3 +151,32 @@ Returns the full team information. Note that the urn is not the fully qualified 
   "externalTeams": null
 }
 ```
+### Change membership role
+```
+curl -u spdashboard:secret -H 'Content-Type: application/json' -d '{"id":1,"role":"OWNER"}'  -X PUT 'http://localhost:8080/api/spdashboard/memberships'
+```
+The id is the identifier of the membership. The return http status is 201.
+
+### Invite new members
+```
+curl -u spdashboard:secret -H 'Content-Type: application/json' -d '@invites.json'  -X POST 'http://localhost:8080/api/spdashboard/invites'
+```
+The content of invites.json can be found [here](https://github.com/OpenConext/OpenConext-Teams-NG/blob/master/teams-server/src/test/resources/json/invites.json). The return http status is 201.
+
+### Resend invitation
+```
+curl -u spdashboard:secret -H 'Content-Type: application/json' -d '{"id":1,"message":"Please join..."}'  -X PUT 'http://localhost:8080/api/spdashboard/invites'
+```
+The id is the identifier of the invitation. The return http status is 201.
+
+### Delete membership
+```
+curl -u spdashboard:secret -H 'Content-Type: application/json' -X DELETE 'http://localhost:8080/api/spdashboard/memberships/1'
+```
+The id is the identifier of the membership. The return http status is 201.
+
+### Delete team
+```
+curl -u spdashboard:secret -H 'Content-Type: application/json' -X DELETE 'http://localhost:8080/api/spdashboard/teams/1'
+```
+The id is the identifier of the team. The return http status is 201.
